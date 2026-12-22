@@ -1,9 +1,9 @@
-English version README -> [README.md](./README.md/)
+English version README -> [README.md](./README.md)
 
 # Лицензия
 
 Код проекта распространяется под лицензией
-[PolyForm Noncommercial License 1.0.0](./LICENSE/), если в файлах или
+[PolyForm Noncommercial License 1.0.0](./LICENSE), если в файлах или
 каталогах не указано иное.
 
 Изображения, видео, шрифты и другие ассеты распространяются под лицензией
