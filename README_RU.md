@@ -1,1 +1,5 @@
--# English version README -> [README.md](./README.md/)
+English version README -> [README.md](./README.md/)
+
+---
+
+# Лицензия
