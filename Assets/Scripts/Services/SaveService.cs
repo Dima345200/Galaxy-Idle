@@ -2,16 +2,20 @@ using System;
 using System.IO;
 using UnityEngine;
 
+[DefaultExecutionOrder(-300)]
 public class SaveService : MonoBehaviour
 {
-    private static string SavePath =>
+    public static SaveService Instance { get; private set; }
+
+    private string SavePath =>
         Path.Combine(Application.persistentDataPath, "save.json");
 
-    public static void Save(SaveData data)
+    public void Save()
     {
         try
         {
-            File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
+            File.WriteAllText(SavePath, JsonUtility.ToJson(DataService.Instance.data, true));
+            Debug.Log("Сохранение успешно.");
         }
         catch (Exception e)
         {
@@ -21,20 +25,37 @@ public class SaveService : MonoBehaviour
 
     // Записывает содержимое файла прямо в существующий объект,
     // чтобы ссылки на него в других скриптах не сломались
-    public static bool LoadInto(SaveData target)
+    public bool LoadInto()
     {
         if (!File.Exists(SavePath))
+        {
+            Debug.Log("Файл сохранения отсуствует.");
             return false;
+        }
 
         try
         {
-            JsonUtility.FromJsonOverwrite(File.ReadAllText(SavePath), target);
+            JsonUtility.FromJsonOverwrite(File.ReadAllText(SavePath), DataService.Instance.data);
+            Debug.Log("Загрузка успешна.");
             return true;
         }
         catch (Exception e)
         {
             Debug.LogError($"Ошибка загрузки: {e.Message}");
-            return false; // битый файл — играем с дефолтными значениями
+            return false;
         }
+    }
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        Debug.Log($"Путь сохранения: {Application.persistentDataPath}");
     }
 }
