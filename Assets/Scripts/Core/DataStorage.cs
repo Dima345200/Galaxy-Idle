@@ -9,4 +9,13 @@ public class DataStorage
 
     public int[] ownedCounts = new int[6];
     public int GetOwnedCount(int index) => ownedCounts[index];
+
+    public int expansionCount = 0;
+    public int bigBangCount = 0;
+
+    // Время
+    public double leftTime;
+
+    // Настройки
+    public float saveInterval = 5f;
 }

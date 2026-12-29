@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: RedDwarf
   m_EditorClassIdentifier: Assembly-CSharp::CelestialBodyConfig
   type: 0
-  baseRate: 1
+  baseRate: 0.025
   basePrice: 1
-  growthRate: 1.12
+  growthRate: 1.18
+  incomeGrowth: 1.08
   unlockThreshold: 0

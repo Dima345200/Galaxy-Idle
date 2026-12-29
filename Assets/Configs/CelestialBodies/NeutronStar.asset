@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: NeutronStar
   m_EditorClassIdentifier: Assembly-CSharp::CelestialBodyConfig
   type: 1
-  baseRate: 500
-  basePrice: 3500
-  growthRate: 1.27
-  unlockThreshold: 30
+  baseRate: 18.75
+  basePrice: 30000
+  growthRate: 1.18
+  incomeGrowth: 1.1
+  unlockThreshold: 15

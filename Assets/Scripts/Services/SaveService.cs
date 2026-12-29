@@ -58,4 +58,17 @@ public class SaveService : MonoBehaviour
 
         Debug.Log($"Путь сохранения: {Application.persistentDataPath}");
     }
+
+    private float saveTimer;
+    private float saveInterval = DataService.Instance.data.saveInterval * 60;
+
+    private void Update()
+    {
+        saveTimer += (float)TimeService.Instance.RealDeltaTime;
+        if (saveTimer >= saveInterval)
+        {
+            saveTimer = 0;
+            Save();
+        }
+    }
 }

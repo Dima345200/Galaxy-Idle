@@ -43,7 +43,7 @@ var
 begin
   if CurUninstallStep = usUninstall then
   begin
-    AppDataPath := ExpandConstant('{userappdata}\..\LocalLow\Dima345200');
+    AppDataPath := ExpandConstant('{userappdata}\..\LocalLow\Dima345200\Galaxy Idle');
     if DirExists(AppDataPath) then
     begin
       if MsgBox('Оставить сохранённые данные приложения?', mbConfirmation, MB_YESNO or MB_DEFBUTTON1) = IDNO then

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: RedGiant
   m_EditorClassIdentifier: Assembly-CSharp::CelestialBodyConfig
   type: 3
-  baseRate: 100
-  basePrice: 2500
-  growthRate: 1.23
-  unlockThreshold: 30
+  baseRate: 8.75
+  basePrice: 7000
+  growthRate: 1.18
+  incomeGrowth: 1.09
+  unlockThreshold: 15

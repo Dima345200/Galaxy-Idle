@@ -39,10 +39,27 @@ public class EconomyService : MonoBehaviour
             int owned = data.GetOwnedCount(i);
             if (owned == 0) continue;
 
-            total += new BigNumber(configs[i].baseRate, 0) * owned;
+            BigNumber rate = new BigNumber(configs[i].baseRate, 0) * owned;
+            rate *= BigNumber.Pow(configs[i].incomeGrowth, owned);
+            total += rate;
         }
 
-        return total; // позже: * мета-множитель
+        if (total.mantissa == 0f)
+            return total;
+
+        // max(total, 1.0)
+        BigNumber baseIncome = total;
+        if (baseIncome.exponent < 0 ||
+            (baseIncome.exponent == 0 && baseIncome.mantissa < 1f))
+        {
+            baseIncome = new BigNumber(1f, 0);
+        }
+
+        float exponent = 1f
+            + 0.1f * data.expansionCount
+            + 0.5f * data.bigBangCount;
+
+        return BigNumber.Pow(baseIncome, exponent);
     }
 
     // ---------- Цена ----------
@@ -78,7 +95,53 @@ public class EconomyService : MonoBehaviour
             return false;
 
         DataService.Instance.AddOwned(typeIndex, 1);
-        Debug.Log("Покупка");
+        return true;
+    }
+
+    // ---------- Пороги ----------
+
+    public BigNumber GetExpansionThreshold()
+    {
+        // 1e5, 1e7, 1e9, 1e11, ...
+        int exp = 5 + 2 * DataService.Instance.data.expansionCount;
+        return new BigNumber(1f, exp);
+    }
+
+    public BigNumber GetBigBangThreshold()
+    {
+        // 1e30, 1e60, 1e90, ...
+        int exp = 30 + 30 * DataService.Instance.data.bigBangCount;
+        return new BigNumber(1f, exp);
+    }
+
+    // ---------- Расширение ----------
+
+    public bool CanExpansion() =>
+        DataService.Instance.MatterPoints >= GetExpansionThreshold();
+
+    public bool CanBigBang() =>
+        DataService.Instance.MatterPoints >= GetBigBangThreshold();
+
+    public bool TryExpansion()
+    {
+        if (!CanExpansion()) return false;
+        var data = DataService.Instance.data;
+        data.expansionCount++;
+        data.ownedCounts = new int[configs.Length];
+        data.matterPoints = new BigNumber(1f, 0);
+        SaveService.Instance.Save();
+        return true;
+    }
+
+    public bool TryBigBang()
+    {
+        if (!CanBigBang()) return false;
+        var data = DataService.Instance.data;
+        data.bigBangCount++;
+        data.expansionCount = 0;
+        data.ownedCounts = new int[configs.Length];
+        data.matterPoints = new BigNumber(1f, 0);
+        SaveService.Instance.Save();
         return true;
     }
 }

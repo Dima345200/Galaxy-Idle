@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: BlackHole
   m_EditorClassIdentifier: Assembly-CSharp::CelestialBodyConfig
   type: 1
-  baseRate: 2500
-  basePrice: 5000
-  growthRate: 1.3
-  unlockThreshold: 30
+  baseRate: 62.5
+  basePrice: 200000
+  growthRate: 1.18
+  incomeGrowth: 1.1
+  unlockThreshold: 15
